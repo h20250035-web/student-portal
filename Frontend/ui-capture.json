@@ -1,0 +1,29 @@
+{
+	"summary": "Sanitized Playwright run summary",
+	"generatedAt": "2026-06-08T09:30:00Z",
+	"runs": [
+		{
+			"run": 1,
+			"login": { "status": "200", "tokenPresent": true },
+			"start": { "status": "200" },
+			"submit": { "status": "200" },
+			"notes": "Token persisted; start and submit requests returned 200"
+		},
+		{
+			"run": 2,
+			"login": { "status": "200", "tokenPresent": true },
+			"start": { "status": "200" },
+			"submit": { "status": "200" },
+			"notes": "Repeat run successful"
+		},
+		{
+			"run": 3,
+			"login": { "status": "200", "tokenPresent": true },
+			"start": { "status": "200" },
+			"submit": { "status": "200" },
+			"notes": "Repeat run successful"
+		}
+	],
+	"caveats": "This file contains a sanitized summary (no JWTs or full payloads). The raw Playwright logs were captured during the session; request/response bodies with sensitive tokens were redacted.",
+	"locationOfRawCapture": "Not saved to repo (large). Request raw capture via agent if needed."
+}

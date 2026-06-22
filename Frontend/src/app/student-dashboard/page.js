@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import StudentLayout from "../../components/StudentLayout";
 import { getStudentDashboard } from "../../services/studentDashboardService";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import { useToast } from "../../context/ToastContext";
 import Link from "next/link";
 
 export default function StudentDashboard() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  const { isDark } = useTheme();
   const { showToast } = useToast();
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -61,7 +63,7 @@ export default function StudentDashboard() {
     <StudentLayout>
       <div className="space-y-10">
         {/* Welcome Section */}
-        <div className="relative overflow-hidden bg-white/[0.02] border border-white/10 p-8 rounded-3xl backdrop-blur-2xl">
+        <div className={`relative overflow-hidden border p-8 rounded-3xl backdrop-blur-2xl transition-colors duration-300 ${isDark ? "bg-white/[0.02] border-white/10" : "bg-white border-slate-200 shadow-md"}`}>
           <div className="relative z-10 flex flex-col md:flex-row justify-between md:items-center gap-6">
             <div>
               <h1 className="text-4xl font-extrabold text-white tracking-tight">
@@ -128,11 +130,11 @@ export default function StudentDashboard() {
           ) : !dashboard?.recentAssignments || dashboard.recentAssignments.length === 0 ? (
             <p className="text-slate-400 text-sm text-center py-4">No assignments logged yet.</p>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className={`divide-y ${isDark ? "divide-white/5" : "divide-slate-200"}`}>
               {dashboard.recentAssignments.slice(0, 5).map((assignment) => (
                 <div key={assignment._id} className="py-4 flex justify-between items-center first:pt-0 last:pb-0">
                   <div>
-                    <h4 className="font-semibold text-sm text-white">{assignment.task?.title}</h4>
+                    <h4 className={`font-semibold text-sm ${isDark ? "text-white" : "text-slate-800"}`}>{assignment.task?.title}</h4>
                     <p className="text-xs text-slate-400">Category: {assignment.task?.category} | Priority: {assignment.task?.priority}</p>
                   </div>
                   <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${

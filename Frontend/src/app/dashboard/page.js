@@ -8,11 +8,13 @@ import { getDashboardStats } from "../../services/dashboardService";
 import { getStudents } from "../../services/studentService";
 import { getTasks } from "../../services/taskService";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import { useToast } from "../../context/ToastContext";
 
 export default function Dashboard() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  const { isDark } = useTheme();
   const { showToast } = useToast();
 
   const [stats, setStats] = useState({
@@ -95,17 +97,17 @@ export default function Dashboard() {
     <AdminLayout>
       <div className="space-y-10">
         {/* Welcome Banner */}
-        <div className="relative overflow-hidden bg-white/[0.02] border border-white/10 p-8 rounded-3xl backdrop-blur-2xl">
+        <div className={`relative overflow-hidden border p-8 rounded-3xl backdrop-blur-2xl transition-colors duration-300 ${isDark ? "bg-white/[0.02] border-white/10" : "bg-white border-slate-200 shadow-md"}`}>
           <div className="relative z-10 flex flex-col md:flex-row justify-between md:items-center gap-4">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
                 Welcome back, {user?.name || "Admin"} 👋
               </h1>
-              <p className="text-slate-400 text-sm sm:text-base mt-2">
+              <p className={`text-sm sm:text-base mt-2 ${isDark ? "text-slate-400" : "text-slate-600"}`}>
                 FleetFlow Transportation Management Systems Administration Portal.
               </p>
             </div>
-            <div className="text-xs font-semibold px-4 py-2 bg-white/10 rounded-2xl w-fit self-start md:self-auto border border-white/5 text-white">
+            <div className={`text-xs font-semibold px-4 py-2 rounded-2xl w-fit self-start md:self-auto border ${isDark ? "bg-white/10 border-white/5 text-white" : "bg-slate-100 border-slate-200 text-slate-700"}`}>
               Role: Head Administrator
             </div>
           </div>
@@ -114,7 +116,7 @@ export default function Dashboard() {
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-5">
           {cards.map((card) => (
-            <div key={card.title} className={`backdrop-blur-xl bg-white/5 border rounded-3xl p-5 flex flex-col justify-between group hover:bg-white/[0.08] transition ${card.border}`}>
+            <div key={card.title} className={`backdrop-blur-xl border rounded-3xl p-5 flex flex-col justify-between group transition ${isDark ? "bg-white/5 hover:bg-white/[0.08]" : "bg-white hover:bg-slate-50 shadow-sm"} ${card.border}`}>
               <div className="flex justify-between items-start">
                 <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider">{card.title}</span>
                 <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-sm">{card.icon}</span>
@@ -128,16 +130,16 @@ export default function Dashboard() {
 
         {/* Quick Actions Grid */}
         <div>
-          <h3 className="text-lg font-bold text-cyan-300 mb-4">Quick Management Actions</h3>
+          <h3 className={`text-lg font-bold mb-4 ${isDark ? "text-cyan-300" : "text-cyan-600"}`}>Quick Management Actions</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {quickActions.map((action) => (
               <Link
                 key={action.label}
                 href={action.href}
-                className="backdrop-blur-xl bg-white/5 p-6 rounded-3xl border border-white/10 hover:border-cyan-500/30 hover:bg-white/[0.08] transition flex flex-col items-center text-center group text-white"
+                className={`backdrop-blur-xl p-6 rounded-3xl border transition flex flex-col items-center text-center group ${isDark ? "bg-white/5 border-white/10 hover:border-cyan-500/30 hover:bg-white/[0.08] text-white" : "bg-white border-slate-200 hover:border-cyan-500/50 hover:bg-slate-50 shadow-sm text-slate-800"}`}
               >
                 <span className="text-3xl group-hover:scale-110 transition duration-200">{action.icon}</span>
-                <h4 className="font-bold text-white text-sm mt-3">{action.label}</h4>
+                <h4 className={`font-bold text-sm mt-3 ${isDark ? "text-white" : "text-slate-900"}`}>{action.label}</h4>
                 <p className="text-slate-400 text-xs mt-1">{action.desc}</p>
               </Link>
             ))}
@@ -147,9 +149,9 @@ export default function Dashboard() {
         {/* Recent Items Lists */}
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Recent Students */}
-          <div className="backdrop-blur-xl bg-white/5 p-6 rounded-3xl border border-white/10">
+          <div className={`backdrop-blur-xl p-6 rounded-3xl border transition-colors duration-300 ${isDark ? "bg-white/5 border-white/10" : "bg-white border-slate-200 shadow-sm"}`}>
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-base font-bold text-cyan-300">Recent Enrolled Students</h3>
+              <h3 className={`text-base font-bold ${isDark ? "text-cyan-300" : "text-cyan-600"}`}>Recent Enrolled Students</h3>
               <Link href="/students/list" className="text-xs font-bold text-cyan-400 hover:underline">
                 View All Directory
               </Link>
@@ -163,14 +165,14 @@ export default function Dashboard() {
             ) : recentStudents.length === 0 ? (
               <p className="text-slate-400 text-xs text-center py-4">No students enrolled yet.</p>
             ) : (
-              <div className="divide-y divide-white/5">
+              <div className={`divide-y ${isDark ? "divide-white/5" : "divide-slate-200"}`}>
                 {recentStudents.map((student) => (
                   <div key={student._id} className="py-3 flex justify-between items-center first:pt-0 last:pb-0">
                     <div>
-                      <h4 className="font-semibold text-sm text-white">{student.name}</h4>
+                      <h4 className={`font-semibold text-sm ${isDark ? "text-white" : "text-slate-800"}`}>{student.name}</h4>
                       <p className="text-[10px] text-slate-400">Roll: {student.rollNumber} | Sem: {student.semester}</p>
                     </div>
-                    <span className="text-xs bg-white/5 text-slate-350 px-2 py-0.5 rounded-full font-medium capitalize">
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${isDark ? "bg-white/5 text-slate-300" : "bg-slate-100 text-slate-700"}`}>
                       {student.status}
                     </span>
                   </div>
@@ -180,9 +182,9 @@ export default function Dashboard() {
           </div>
 
           {/* Recent Tasks */}
-          <div className="backdrop-blur-xl bg-white/5 p-6 rounded-3xl border border-white/10">
+          <div className={`backdrop-blur-xl p-6 rounded-3xl border transition-colors duration-300 ${isDark ? "bg-white/5 border-white/10" : "bg-white border-slate-200 shadow-sm"}`}>
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-base font-bold text-cyan-300">Recent Task Directives</h3>
+              <h3 className={`text-base font-bold ${isDark ? "text-cyan-300" : "text-cyan-600"}`}>Recent Task Directives</h3>
               <Link href="/tasks/list" className="text-xs font-bold text-cyan-400 hover:underline">
                 View All Directory
               </Link>
@@ -196,11 +198,11 @@ export default function Dashboard() {
             ) : recentTasks.length === 0 ? (
               <p className="text-slate-400 text-xs text-center py-4">No tasks registered yet.</p>
             ) : (
-              <div className="divide-y divide-white/5">
+              <div className={`divide-y ${isDark ? "divide-white/5" : "divide-slate-200"}`}>
                 {recentTasks.map((task) => (
                   <div key={task._id} className="py-3 flex justify-between items-center first:pt-0 last:pb-0">
                     <div>
-                      <h4 className="font-semibold text-sm text-white">{task.title}</h4>
+                      <h4 className={`font-semibold text-sm ${isDark ? "text-white" : "text-slate-800"}`}>{task.title}</h4>
                       <p className="text-[10px] text-slate-400">Category: {task.category}</p>
                     </div>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${task.priority === "High"

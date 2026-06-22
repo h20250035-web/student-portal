@@ -3,11 +3,13 @@
 import React from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import AdminLayout from "../../components/AdminLayout";
 import StudentLayout from "../../components/StudentLayout";
 
 function ProfileContent() {
   const { user } = useAuth();
+  const { isDark } = useTheme();
   const isAdmin = user?.role === "admin";
 
   const infoFields = isAdmin
@@ -30,11 +32,7 @@ function ProfileContent() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <div className={`p-8 rounded-3xl border shadow-xl ${
-        isAdmin
-          ? "bg-white border-slate-200 text-slate-800"
-          : "bg-white/[0.02] border-white/10 text-white backdrop-blur-md"
-      }`}>
+      <div className={`p-8 rounded-3xl border shadow-xl transition-colors duration-300 ${!isDark ? "bg-white border-slate-200 text-slate-800" : "bg-white/[0.02] border-white/10 text-white backdrop-blur-md"}`}>
         {/* Header section with avatar */}
         <div className="flex flex-col sm:flex-row items-center gap-6 mb-8 pb-8 border-b border-slate-200/50 dark:border-white/10">
           <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-600 flex items-center justify-center text-white text-4xl font-bold shadow-lg">
@@ -58,11 +56,7 @@ function ProfileContent() {
           {infoFields.map((field) => (
             <div
               key={field.label}
-              className={`p-4 rounded-2xl flex items-center gap-4 ${
-                isAdmin 
-                  ? "bg-slate-50 border border-slate-100" 
-                  : "bg-white/[0.03] border border-white/5"
-              }`}
+              className={`p-4 rounded-2xl flex items-center gap-4 transition-colors duration-300 ${!isDark ? "bg-slate-50 border border-slate-100" : "bg-white/[0.03] border border-white/5"}`}
             >
               <div className="text-2xl">{field.icon}</div>
               <div>

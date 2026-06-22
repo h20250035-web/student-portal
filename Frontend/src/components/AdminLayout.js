@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
-  Bell,
   BookOpenCheck,
   ChevronLeft,
   ClipboardList,
@@ -15,7 +14,6 @@ import {
   LogOut,
   Menu,
   PieChart,
-  Search,
   Settings,
   Sparkles,
   UserCircle,

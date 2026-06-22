@@ -23,7 +23,7 @@ export default function SubmitTaskPage() {
       try {
         const response = await getAssignmentDetails(params.id);
         setAssignment(response.assignment);
-      } catch (error) {
+      } catch {
         showToast("Unable to load assignment details", "error");
       } finally {
         setLoading(false);

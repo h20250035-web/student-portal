@@ -31,7 +31,7 @@ export default function StudentDashboard() {
       try {
         const response = await getStudentDashboard();
         setDashboard(response.dashboard);
-      } catch (error) {
+      } catch {
         showToast("Failed to load dashboard data", "error");
       } finally {
         setLoading(false);

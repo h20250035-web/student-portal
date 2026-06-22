@@ -40,7 +40,6 @@ export default function StudentListPage() {
     }
   };
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     let mounted = true;
     const run = async () => {
@@ -49,6 +48,7 @@ export default function StudentListPage() {
     };
     run();
     return () => { mounted = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, semester, status]); // refetch when page or filters change
 
   const handleSearchSubmit = (e) => {
@@ -67,7 +67,7 @@ export default function StudentListPage() {
       const response = await deleteStudent(id);
       showToast(response.message || "Student deleted successfully!", "success");
       fetchStudents();
-    } catch (error) {
+    } catch {
       showToast("Failed to delete student", "error");
     }
   };

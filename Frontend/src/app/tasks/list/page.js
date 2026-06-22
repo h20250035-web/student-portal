@@ -66,7 +66,7 @@ export default function TaskListPage() {
       const response = await deleteTask(id);
       showToast(response.message || "Task deleted successfully!", "success");
       fetchTasks();
-    } catch (error) {
+    } catch {
       showToast("Failed to delete task", "error");
     }
   };
